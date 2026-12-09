@@ -253,3 +253,13 @@ create policy "posts delete own files" on storage.objects for delete to authenti
 -- Den Code gerne ändern; Großbuchstaben, wird beim Registrieren abgefragt.
 insert into public.invite_codes (code, uses_left) values ('KAEKI2026', 30)
 on conflict (code) do nothing;
+
+-- ---------- Rechte für angemeldete Nutzer ----------
+-- Neue Supabase-Projekte vergeben diese nicht mehr automatisch.
+-- Was jemand wirklich darf, regeln weiterhin die Policies (Row Level Security) oben.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function public.delete_my_account() to authenticated;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
+alter default privileges in schema public grant usage, select on sequences to authenticated;
